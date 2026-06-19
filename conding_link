@@ -1,0 +1,19 @@
+from scipy.stats import spearmanr, shapiro
+import pandas as pd
+import numpy as np
+import geopandas as gpd
+from scipy.spatial.distance import pdist, squareform
+
+# Shapiro-Wilk Test
+stat, p_value = shapiro(data)
+
+# Spearman Correlation
+rho, p_value = spearmanr(x, y)
+
+# Spatial Weight Matrix
+def spatial_weights(gdf):
+    centroids = gdf.geometry.centroid
+    distances = squareform(pdist(np.array([[p.x, p.y] for p in centroids])))
+    weights = 1 / (distances + np.eye(len(distances)))
+    np.fill_diagonal(weights, 0)
+    return weights 
